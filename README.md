@@ -1,3 +1,4 @@
+![Telegram to Bale File Transfer Bot](assets/banner.png)
 # Telegram to Bale File Transfer Bot
 
 A serverless bot that automatically transfers files sent to a Telegram bot to your private Bale chat using Cloudflare Workers.
