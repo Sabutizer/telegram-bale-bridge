@@ -164,3 +164,159 @@ The current implementation uses Telegram's standard Bot API download endpoint, w
 
 </details>
 
+# Troubleshooting
+
+<details>
+<summary>🇬🇧 English — Common Problems & Solutions</summary>
+
+### 1. Telegram bot does not respond
+
+**Possible causes:**
+- The webhook URL is incorrect.
+- The Worker has not been deployed.
+- The webhook points to the root URL instead of the webhook endpoint.
+
+**Solution:**
+
+Your webhook URL must end with:
+
+`/telegram-webhook`
+
+Example:
+
+`https://YOUR-WORKER.workers.dev/telegram-webhook`
+
+Make sure the Worker is deployed and accessible.
+
+### 2. Webhook returns Unauthorized (401)
+
+**Cause:** The webhook secret sent by Telegram does not match your Cloudflare `WEBHOOK_SECRET`.
+
+**Solution:**
+- Check the `WEBHOOK_SECRET` value in Cloudflare.
+- Make sure the same secret was used when registering the Telegram webhook.
+- Update the webhook configuration if necessary.
+
+### 3. Bot responds to commands but does not forward files
+
+**Possible cause:** Your Telegram user ID does not match `TELEGRAM_OWNER_ID`.
+
+**Solution:**
+1. Send `/id` to your bot.
+2. Copy the returned Telegram user ID.
+3. Set it as `TELEGRAM_OWNER_ID` in Cloudflare.
+4. Save the configuration and test again.
+
+### 4. File is not transferred to Bale
+
+**Possible causes:**
+- Incorrect Bale bot token.
+- Incorrect Bale chat ID.
+- Bale upload failure.
+
+**Solution:**
+- Verify `BALE_BOT_TOKEN`.
+- Verify `BALE_CHAT_ID`.
+- Check the Cloudflare Worker logs for errors.
+- Make sure your Bale bot can send messages to the destination chat.
+
+### 5. File exceeds the download limit
+
+The current implementation uses Telegram's standard Bot API file download endpoint, which has a 20 MB download limit.
+
+Files exceeding this limit cannot be downloaded by this implementation.
+
+### 6. Bot tokens or secrets were exposed
+
+If a token or webhook secret is accidentally published:
+
+- Regenerate the affected bot token or secret immediately.
+- Update the corresponding Cloudflare configuration.
+- Never commit credentials to GitHub.
+
+### 7. Worker is online but transfers fail
+
+Check:
+- All five environment variables are configured.
+- The Worker has been deployed after code changes.
+- The webhook points to the correct Worker URL.
+- Cloudflare logs for the actual error.
+
+</details>
+
+<details>
+<summary>🇮🇷 فارسی — مشکلات رایج و راه‌حل‌ها</summary>
+
+### ۱. ربات تلگرام پاسخ نمی‌دهد
+
+**دلایل احتمالی:**
+- آدرس Webhook اشتباه است.
+- Worker به‌درستی Deploy نشده است.
+- آدرس Webhook به صفحه اصلی Worker اشاره می‌کند، نه مسیر مخصوص Webhook.
+
+**راه‌حل:**
+
+آدرس Webhook باید به این مسیر ختم شود:
+
+`/telegram-webhook`
+
+مثال:
+
+`https://YOUR-WORKER.workers.dev/telegram-webhook`
+
+### ۲. خطای Unauthorized (401)
+
+**دلیل:** مقدار Secret ارسال‌شده توسط تلگرام با `WEBHOOK_SECRET` در Cloudflare مطابقت ندارد.
+
+**راه‌حل:**
+- مقدار `WEBHOOK_SECRET` را بررسی کنید.
+- مطمئن شوید هنگام ثبت Webhook در تلگرام از همان مقدار استفاده شده است.
+- در صورت نیاز Webhook را مجدداً تنظیم کنید.
+
+### ۳. ربات به دستورات پاسخ می‌دهد اما فایل‌ها را منتقل نمی‌کند
+
+**دلیل احتمالی:** شناسه تلگرام شما با مقدار `TELEGRAM_OWNER_ID` یکسان نیست.
+
+**راه‌حل:**
+1. دستور `/id` را برای ربات ارسال کنید.
+2. شناسه دریافتی را کپی کنید.
+3. آن را در متغیر `TELEGRAM_OWNER_ID` در Cloudflare قرار دهید.
+4. تنظیمات را ذخیره کرده و مجدداً آزمایش کنید.
+
+### ۴. فایل به بله منتقل نمی‌شود
+
+**دلایل احتمالی:**
+- توکن ربات بله اشتباه است.
+- شناسه گفت‌وگوی مقصد اشتباه است.
+- عملیات آپلود در بله با خطا مواجه شده است.
+
+**راه‌حل:**
+- مقدار `BALE_BOT_TOKEN` را بررسی کنید.
+- مقدار `BALE_CHAT_ID` را بررسی کنید.
+- گزارش خطاهای Cloudflare Worker را بررسی کنید.
+- مطمئن شوید ربات بله اجازه ارسال پیام به گفت‌وگوی مقصد را دارد.
+
+### ۵. حجم فایل بیشتر از حد مجاز است
+
+نسخه فعلی از API استاندارد دانلود فایل تلگرام استفاده می‌کند که محدودیت دانلود آن ۲۰ مگابایت است.
+
+در نتیجه فایل‌های بزرگ‌تر از این مقدار با پیاده‌سازی فعلی قابل دانلود نیستند.
+
+### ۶. توکن یا اطلاعات محرمانه منتشر شده است
+
+اگر توکن یا Secret به‌اشتباه در GitHub منتشر شد:
+
+- فوراً توکن یا Secret افشاشده را مجدداً تولید کنید.
+- مقدار جدید را در Cloudflare جایگزین کنید.
+- هرگز اطلاعات محرمانه را در GitHub قرار ندهید.
+
+### ۷. Worker آنلاین است اما انتقال فایل انجام نمی‌شود
+
+موارد زیر را بررسی کنید:
+- هر پنج متغیر محیطی تنظیم شده باشند.
+- پس از تغییر کد، Worker مجدداً Deploy شده باشد.
+- Webhook به آدرس صحیح Worker اشاره کند.
+- گزارش خطاهای Cloudflare را بررسی کنید.
+
+</details>
+
