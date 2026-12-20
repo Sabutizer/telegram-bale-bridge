@@ -1,0 +1,13 @@
+{
+  "name": "telegram-bale-channel-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "auth-check": "node src/auth-check.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "teleproto": "^1.237.0"
+  }
+}
